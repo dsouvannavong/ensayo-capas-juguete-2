@@ -5,8 +5,7 @@ import unicodedata
 
 def slug(texto):
     """Convierte un texto en un identificador para URL: minúsculas, sin acentos, con guiones."""
-    sin_acentos = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
-    return sin_acentos.strip().lower().replace(" ", "-")
+    return re.sub(r"[^a-z0-9]+", "-", texto.lower()).strip("-")
 
 
 def titulo(texto):
