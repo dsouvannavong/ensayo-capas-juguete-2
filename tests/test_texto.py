@@ -21,6 +21,9 @@ class TestTitulo(unittest.TestCase):
     def test_titulo_espacios(self):
         self.assertEqual(titulo("  varios   espacios "), "Varios Espacios")
 
+    def test_titulo_conectores(self):
+        self.assertEqual(titulo("el y la de"), "El y la de")
+
 
 class TestTruncar(unittest.TestCase):
     def test_truncar_corto(self):
