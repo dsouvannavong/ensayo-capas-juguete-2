@@ -19,3 +19,8 @@ def truncar(texto, n):
     if len(texto) <= n:
         return texto
     return texto[: n - 1] + "…"
+
+
+def contar_palabras(texto):
+    """Cuenta las palabras separadas por cualquier espacio en blanco; vacío o sólo espacios da 0."""
+    return len(texto.split())
