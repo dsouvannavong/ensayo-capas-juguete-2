@@ -14,3 +14,8 @@ def expira_en(emitida_en):
 def es_valida(emitida_en, ahora):
     """True si la sesión emitida en `emitida_en` sigue vigente en `ahora`."""
     return ahora < expira_en(emitida_en)
+
+
+def segundos_restantes(emitida_en, ahora):
+    """Segundos que le quedan en `ahora` a la sesión emitida en `emitida_en`; nunca negativo."""
+    return max(0, expira_en(emitida_en) - ahora)
