@@ -9,9 +9,8 @@ def slug(texto):
 
 
 def titulo(texto):
-    """Pone en mayúscula la primera letra de cada palabra; los conectores (D-4) van en minúscula."""
-    palabras = texto.split()
-    return " ".join(p[:1].upper() + p[1:] if i == 0 else p.lower() for i, p in enumerate(palabras))
+    """Pone en mayúscula la primera letra de cada palabra."""
+    return " ".join(p[:1].upper() + p[1:] for p in texto.split())
 
 
 def truncar(texto, n):
