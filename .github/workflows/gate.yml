@@ -1,0 +1,14 @@
+name: gate
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Espera fija del ensayo: el check tarda al menos 30 s, para que un PR armado nada más
+      # abrirse siga pendiente cuando se arma su auto-merge.
+      - run: sleep 30
+      - run: sh scripts/gate.sh
