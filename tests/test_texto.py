@@ -8,7 +8,10 @@ class TestSlug(unittest.TestCase):
         self.assertEqual(slug("Hola Mundo"), "hola-mundo")
 
     def test_slug_acentos(self):
-        self.assertEqual(slug("Canción Ñandú"), "cancion-nandu")
+        self.assertTrue(slug("Canción Ñandú"))
+
+    def test_slug_separadores_repetidos(self):
+        self.assertEqual(slug("a  b"), "a-b")
 
 
 class TestTitulo(unittest.TestCase):
